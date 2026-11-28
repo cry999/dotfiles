@@ -1,0 +1,123 @@
+---@meta
+-- 組み込みアクション名 (補完用)。init.lua 末尾の `rex actions` 出力から生成。
+-- rex.action で定義した独自アクションも渡せるよう string も許容する。
+
+---@alias rex.ActionName
+---| string
+---| 'client.window.new' # New Window
+---| 'client.window.close' # Close Window
+---| 'client.window.fullscreen.toggle' # Toggle Full Screen
+---| 'client.close' # Close
+---| 'client.palette.toggle' # Command Palette…
+---| 'client.settings' # Settings…
+---| 'client.diagnostics' # Rex Diagnostics
+---| 'client.onboarding' # Open Onboarding Session…
+---| 'client.permissions' # Grant System Permissions…
+---| 'client.visibility.toggle' # Toggle Visibility
+---| 'client.version.copy' # Copy Version Info
+---| 'client.debug.copy' # Copy Debug Info
+---| 'client.pair_device' # Pair Device with QR Code…
+---| 'client.update.accept' # Install Update
+---| 'client.update.accept_when_idle' # Relaunch when Idle
+---| 'client.update.check' # Check for Updates in Background
+---| 'client.update.status' # Report Update Status
+---| 'client.update.install' # Install Update and Relaunch
+---| 'client.update.set_automation' # Set Update Automation level
+---| 'client.update.set_channel' # Set Update Channel channel
+---| 'client.notice.dismiss' # Dismiss Notice
+---| 'client.shortcuts.edit' # Change Shortcut…
+---| 'client.agents.setup' # Install Rex for Agents
+---| 'client.server.restart' # Restart Server…
+---| 'session.new' # New Session
+---| 'session.switch' # Change Session…
+---| 'session.select' # Go to Session session_id, window_id?
+---| 'session.next' # Next Session
+---| 'session.previous' # Previous Session
+---| 'session.rename' # Rename Session
+---| 'session.close' # Close Session
+---| 'session.refresh' # Refresh Sessions
+---| 'session.open_on_web' # Open Session on Web…
+---| 'session.collapse' # Collapse Session session_id?
+---| 'session.expand' # Expand Session session_id?
+---| 'session.collapse_others' # Collapse Other Sessions session_id?
+---| 'client.host.switch' # Switch Host
+---| 'client.host.add' # Add Remote Host…
+---| 'client.host.remove' # Remove Host…
+---| 'client.tab.new' # New Tab
+---| 'client.tab.close' # Close Tab
+---| 'client.tab.close_others' # Close Other Tabs
+---| 'client.tab.rename' # Rename Tab
+---| 'client.tab.next' # Show Next Tab
+---| 'client.tab.previous' # Show Previous Tab
+---| 'client.tab.goto' # Go to Tab index
+---| 'client.tab.move' # Move Tab direction
+---| 'client.tab.move.backward' # Move Tab Backward
+---| 'client.tab.move.forward' # Move Tab Forward
+---| 'client.tab.move_to_new_window' # Move Tab to New Window
+---| 'pane.split' # Split Pane direction
+---| 'pane.split.left' # Split Pane Left
+---| 'pane.split.right' # Split Pane Right
+---| 'pane.split.up' # Split Pane Up
+---| 'pane.split.down' # Split Pane Down
+---| 'pane.split.auto' # Split Pane Best Fit
+---| 'pane.focus' # Focus Pane direction, wrap?
+---| 'pane.focus.left' # Focus Pane Left
+---| 'pane.focus.right' # Focus Pane Right
+---| 'pane.focus.up' # Focus Pane Up
+---| 'pane.focus.down' # Focus Pane Down
+---| 'pane.focus_next' # Focus Next Pane
+---| 'pane.focus_previous' # Focus Previous Pane
+---| 'pane.move' # Move Pane direction
+---| 'pane.move.left' # Move Pane Left
+---| 'pane.move.right' # Move Pane Right
+---| 'pane.move.up' # Move Pane Up
+---| 'pane.move.down' # Move Pane Down
+---| 'pane.float' # Float Pane
+---| 'pane.new_floating' # New Floating Pane
+---| 'pane.minimize_floating' # Minimize Floating Window
+---| 'pane.minimize_all_floating' # Minimize Floating Windows
+---| 'pane.zoom' # Zoom Pane
+---| 'pane.close' # Close Pane
+---| 'pane.close_others' # Close Other Panes
+---| 'pane.balance' # Balance Splits
+---| 'pane.resize' # Resize Pane direction, amount?
+---| 'pane.move_to_new_tab' # Move Pane to New Tab
+---| 'pane.move_to_tab' # Move Pane to Tab…
+---| 'pane.go_to_directory' # Go to Directory…
+---| 'pane.go_to' # Go to Anything…
+---| 'pane.view_activity' # View Activity…
+---| 'pane.insert_path' # Insert Path…
+---| 'pane.copy_id' # Copy Pane ID
+---| 'pane.rename' # Rename Pane
+---| 'pane.paste' # Paste into Pane
+---| 'pane.copy' # Copy from Pane
+---| 'pane.select_all' # Select All in Pane
+---| 'pane.send_key' # Send Key key
+---| 'client.key.forward' # Send Key to Server
+---| 'client.prompt.previous' # Jump to Previous Prompt
+---| 'client.prompt.next' # Jump to Next Prompt
+---| 'client.scroll.page_up' # Scroll Page Up
+---| 'client.scroll.page_down' # Scroll Page Down
+---| 'client.quick_look' # Quick Look
+---| 'client.mode.enter' # Enter Mode name, once?
+---| 'client.mode.exit' # Exit Mode
+---| 'client.mode.exit_all' # Exit All Modes
+---| 'client.find.open' # Find…
+---| 'client.find.next' # Find Next
+---| 'client.find.previous' # Find Previous
+---| 'client.font.increase' # Increase Font Size
+---| 'client.font.decrease' # Decrease Font Size
+---| 'client.font.reset' # Reset Font Size
+---| 'client.sidebar.toggle' # Toggle Sidebar
+---| 'client.sidebar.activity.toggle' # Toggle Activity
+---| 'client.sidebar.activity.by_session' # Show Activity by Session
+---| 'client.sidebar.activity.by_priority' # Show Activity by Priority
+---| 'client.sidebar.filter.focus' # Focus Tab Filter
+---| 'client.tab_style.toggle' # Toggle Toolbar Layout
+---| 'client.toolbar.reveal' # Reveal Toolbar
+---| 'client.pane_header.reveal' # Reveal Pane Header
+---| 'client.theme.change' # Change Theme… name?
+---| 'client.theme.import' # Import Theme File path
+---| 'client.appearance.switch_mode' # Switch Appearance Mode mode
+---| 'client.config.copy_path' # Copy Config File Path
+---| 'client.config.reload' # Reload Config

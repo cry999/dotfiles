@@ -1,4 +1,4 @@
 return {
-  flavour = 'macchiato',
+  flavour = 'mocha',
   transparent = true,
 }

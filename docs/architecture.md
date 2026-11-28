@@ -3,11 +3,20 @@
 ## Stow Packages
 
 Each top-level directory is a stow package deployed to `$HOME`. The `stow` command in `setup.sh` deploys these packages:
-`aerospace`, `bat`, `borders`, `btop`, `git`, `ghostty`, `lazygit`, `nvim`, `starship`, `sketchybar`, `tmux`, `wezterm`, `yazi`, `zsh`
+`aerospace`, `bat`, `borders`, `btop`, `git`, `ghostty`, `lazygit`, `nvim`, `rex`, `starship`, `sketchybar`, `tmux`, `wezterm`, `yazi`, `zsh`
 
 Note: `homebrew/` exists as a directory but is **not** included in the `stow` command.
 
 When adding a new stow package, you must add it to the `stow` command in `setup.sh`.
+
+## Rex (`rex/.config/rex/`)
+
+- `init.lua` — Rex の設定本体 (キーバインド)。ランタイムは GopherLua (Lua 5.1)。
+- `.luarc.json` — lua_ls のルートマーカー兼設定。Neovim 用の `lsp/lua_ls.lua` (LuaJIT + Neovim runtime) ではなく Lua 5.1 として解析させる。
+- `types/rex.lua` — グローバル `rex` の LuaCATS 型定義 (`---@meta`)。Rex は型定義を同梱していないため、`rex do -e` で実行時 API を調べて手書きしたもの。Rex 更新で API が変わったら追従が必要。
+- `types/actions.lua` — 組み込みアクション名の alias (`rex.ActionName`)。`rex actions` の出力から生成しており、`rex.bind` の第 2 引数で補完が効く。
+
+`rex` CLI は PATH に無い場合、`/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex` にある。
 
 ## Setup Process Flow (setup.sh)
 

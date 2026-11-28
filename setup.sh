@@ -24,14 +24,12 @@ stow -R -v -d ${HERE} -t $HOME \
   borders    \
   git        \
   ghostty    \
-  lazygit    \
   nvim       \
   rex        \
   sketchybar \
   snippets   \
   starship   \
   tmux       \
-  wezterm    \
   yazi       \
   zsh
 

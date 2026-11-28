@@ -19,6 +19,8 @@ export GIT_EDITR=nvim
 export EDITOR=nvim
 
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+# asdf
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export TMUX_PLUGIN_MANAGER_PATH="$HOME/.tmux/plugins/"

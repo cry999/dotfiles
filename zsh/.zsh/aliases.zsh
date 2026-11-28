@@ -24,10 +24,16 @@ function _nvim() {
   fi
 }
 
-alias v='vi'
-alias vi='vim'
-alias vim='nvim'
-alias nvim='_nvim'
+if which nvim >/dev/null 2>&1; then
+  alias v='vi'
+  alias vi='vim'
+  alias vim='nvim'
+  alias nvim='_nvim'
+fi
+
+if which atcoder >/dev/null 2>&1; then
+  alias @='atcoder'
+fi
 
 # on alias also after sudo
 alias sudo='sudo '

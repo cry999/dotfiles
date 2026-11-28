@@ -103,15 +103,4 @@ return {
       require("lspconfig.ui.windows").default_options.border = "rounded"
     end,
   },
-  {
-    'nvimtools/none-ls.nvim',
-    opts = function()
-      local null_ls = require("null-ls")
-      return {
-        sources = {
-          null_ls.builtins.formatting.black,
-        },
-      }
-    end,
-  },
 }

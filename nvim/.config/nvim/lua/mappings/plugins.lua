@@ -30,7 +30,6 @@ M.mappings = {
 
     -- UI controls
     ["cn"] = { function() require("notify").dismiss({ silent = true, pending = true }) end, desc = "Close notifications" },
-    ["Z"] = { function() require("zen-mode").toggle() end, desc = "Toggle Zen Mode" },
     ["<leader>sd"] = { function() require("snacks").dim() end, desc = "Toggle snacks.dim" },
 
   },

@@ -12,8 +12,6 @@ function check_command() {
 check_command stow
 check_command git
 
-envsubst <./btop/.config/btop/_btop.conf >~/.config/btop/btop.conf
-
 # build starship toml
 for theme in "latte" "frappe" "macchiato" "mocha"; do
   echo "palette = 'catppuccin_$theme'" >./starship/.config/starship/starship.$theme.toml
@@ -24,11 +22,11 @@ stow -R -v -d ${HERE} -t $HOME \
   aerospace  \
   bat        \
   borders    \
-  btop       \
   git        \
   ghostty    \
   lazygit    \
   nvim       \
+  rex        \
   sketchybar \
   snippets   \
   starship   \
@@ -43,7 +41,6 @@ function is_gitconfig_included() {
 
 git_config_extensions=(
   "~/.config/git/delta.gitconfig"
-  "~/.config/git/alias.gitconfig"
 )
 
 for extension in "${git_config_extensions[@]}"; do

@@ -48,7 +48,8 @@ section() { printf '\n## %s\n' "$1"; }
   pmset -g
 
   section "Sleep/Wake (recent)"
-  pmset -g log | grep -E "^.{25}(Sleep|Wake|DarkWake) " | tail -15 || true
+  # 行頭が "YYYY-MM-DD HH:MM:SS +ZZZZ <Type>" の形式のイベント行だけ拾う
+  pmset -g log | grep -E "^[0-9-]+ [0-9:]+ [+-][0-9]+ (Sleep|Wake|DarkWake) " | tail -15 || true
 } >"$out" 2>&1
 
 pbcopy <"$out"

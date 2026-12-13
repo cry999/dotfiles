@@ -7,6 +7,8 @@ Each top-level directory is a stow package deployed to `$HOME`. The `stow` comma
 
 Note: `homebrew/` exists as a directory but is **not** included in the `stow` command.
 
+Note: `perf/` はパフォーマンス計測スクリプト置き場で、stow パッケージではない（リポジトリから直接実行する。詳細は `perf/README.md`）。
+
 When adding a new stow package, you must add it to the `stow` command in `setup.sh`.
 
 ## Rex (`rex/.config/rex/`)

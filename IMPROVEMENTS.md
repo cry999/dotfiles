@@ -48,27 +48,23 @@ SketchyBarの `wifi.sh` が `ifstat` に依存しているが、Brewfileに含�
 
 **アイデア**: `flavour-switch` 関数を拡張して、borders やその他のツールにもテーマを反映させる。あるいは、共有のカラー定義ファイルを作成して各ツールから参照する。
 
-### 2. Neovim の Inlay Hint 二重有効化
-
-`autocmds.lua` の `LSPInlayHintEnable` と `lua/lsp/ts_ls.lua` の `on_attach` で、inlay hint を二重に有効化している。`autocmds.lua` で全サーバー共通で有効化しているため、`ts_ls.lua` 側の処理は不要。
-
-### 3. `y()` 関数の `rm -rf`
+### 2. `y()` 関数の `rm -rf`
 
 `.zshrc:40` で一時ファイルに `rm -rf` を使用している。`rm -f` で十分。
 
-### 4. Starship テーマファイルの重複
+### 3. Starship テーマファイルの重複
 
 `setup.sh` で生成される4つのテーマファイル（`starship.latte.toml` 等）は、ベース設定の全コピーにパレット行を追加したもの。パレット定義自体もベースファイルに含まれているため、テーマファイルごとに大量の重複がある。
 
-### 5. `snacks.nvim` への dashboard 移行
+### 4. `snacks.nvim` への dashboard 移行
 
 `nvim/.config/nvim/lua/plugins/snacks.lua:18` に TODO コメントあり。現在は `alpha-nvim` を使用中だが、snacks の dashboard への移行が検討されている。
 
-### 6. rust-analyzer の自動インストール
+### 5. rust-analyzer の自動インストール
 
 現在 `brew install rust-analyzer` で手動インストールが必要。`rustup` 管理の Rust ツールチェインに切り替えれば `rustup component add rust-analyzer` で統一管理できる。あるいは、Brewfile に `rust-analyzer` を追加して `setup.sh` で自動化する方法もある。
 
-### 7. likec4 tree-sitter クエリのシンボリックリンク
+### 6. likec4 tree-sitter クエリのシンボリックリンク
 
 `setup.sh:62-65` にコメントアウトで残っている。自動化するか、削除するかを決定する必要がある。
 

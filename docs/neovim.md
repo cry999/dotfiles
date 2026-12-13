@@ -6,11 +6,16 @@
 
 ## LSP Setup Pattern — Critical
 
-- All LSP servers are configured through mason-lspconfig.nvim **handlers** in `lua/plugins/nvim-lspconfig.lua`
-- The handler function auto-discovers `lua/lsp/<server>.lua` via `pcall(require, "lsp." .. server)` and merges with defaults
-- To add a new LSP: add to `ensure_installed` in `lua/plugins/mason.lua`, optionally create `lua/lsp/<server>.lua` for custom settings
-- **Never** call `lspconfig[server].setup()` outside the handler — this prevents duplicate server instances
-- Mason-external servers (e.g., `likec4`) are manually registered in `lspconfig.configs` within `nvim-lspconfig.lua`
+Neovim 0.11+ の `vim.lsp.config` / `vim.lsp.enable` 方式。
+
+- **サーバーごとの設定**: トップレベルの `lsp/<server>.lua`（`nvim/.config/nvim/lsp/`）に `return { ... }` で書く。Neovim が runtimepath から自動で読み込み、nvim-lspconfig 同梱の既定設定にマージする
+- **起動対象**: `lua/plugins/nvim-lspconfig.lua` の `servers` リストが、mason-lspconfig の `ensure_installed` と `automatic_enable` の両方を決める。新しいサーバーはこのリストに追加する
+- **共通設定**: capabilities は `lua/lsp_capabilities.lua` で作り、`vim.lsp.config("*", ...)` で全サーバーに適用する（rustaceanvim も同じ関数を使う）
+- **Mason にないサーバー**（`likec4`）: `lsp/likec4.lua` を置き、`nvim-lspconfig.lua` の config で `vim.lsp.enable("likec4")` する
+- **rust-analyzer** は rustaceanvim が管理する（`servers` に入れない）
+- inlay hint は `autocmds.lua` の `LspAttach`（`LSPInlayHintEnable`）で全サーバー共通に有効化している。サーバー個別の `on_attach` で重ねて有効化しない
+
+**落とし穴**: mason-lspconfig v2 では `handlers` が廃止されており、書いても無視される。また `automatic_enable` の既定値は `true` で、Mason にインストール済みのサーバーを**すべて**起動してしまう。必ず明示リストを渡すこと。`lspconfig[server].setup()` / `lspconfig.configs` も旧 API なので使わない。
 
 ## Plugin Structure
 

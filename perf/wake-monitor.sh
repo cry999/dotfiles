@@ -15,7 +15,7 @@ mkdir -p "$(dirname "$out")"
 finish() {
   {
     printf '\n## Sleep/Wake (recent)\n'
-    pmset -g log | grep -E "^[0-9-]+ [0-9:]+ [+-][0-9]+ (Sleep|Wake|DarkWake) " | tail -10 || true
+    pmset -g log | grep -E "^[0-9-]+ [0-9:]+ [+-][0-9]+ (Sleep|Wake|DarkWake) " | grep -v "Wake Requests" | tail -10 || true
   } >>"$out" 2>&1
   pbcopy <"$out"
   echo
@@ -31,7 +31,8 @@ while true; do
     sysctl -n vm.swapusage
     # Pageins/Swapins は累積値。前回との差が復帰時に跳ねていれば、スワップからの読み戻しで詰まっている
     vm_stat | grep -E "Pages free|Pages occupied by compressor|Pageins|Swapins|Swapouts"
-    top -l 1 -o cpu -n 5 -stats pid,command,cpu,mem | tail -5
+    # top は 1 回目のサンプルでは CPU% が出ない（全て 0%）ので 2 回取って後半を使う
+    top -l 2 -s 1 -o cpu -n 5 -stats pid,command,cpu,mem | tail -5
   } >>"$out" 2>&1
   sleep "$interval"
 done

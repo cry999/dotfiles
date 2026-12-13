@@ -43,10 +43,4 @@ return {
       },
     },
   },
-  on_attach = function(client, bufnr)
-    -- Enable inlay hints if available
-    if client.server_capabilities.inlayHintProvider then
-      vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-    end
-  end,
 }

@@ -1,4 +1,20 @@
+-- LSP の設定方針
+-- - サーバーごとの設定は lsp/<server>.lua に置く（Neovim 0.11+ の vim.lsp.config 方式。自動で読み込まれる）
+-- - 起動するのは下の `servers` に書いたものだけ。Mason に入っていても、ここに無ければ起動しない
+-- - Mason に無いサーバー（likec4）は vim.lsp.enable() で個別に有効化する
+-- - rust-analyzer は rustaceanvim が管理する
 local icons = require("icons")
+
+-- Mason でインストールし、自動で有効化するサーバー
+local servers = {
+  "basedpyright",
+  "ruff",
+  "lua_ls",
+  "gopls",
+  "ts_ls",
+  "bashls",
+  "markdown_oxide",
+}
 
 return {
   {
@@ -7,74 +23,21 @@ return {
       { "hrsh7th/cmp-nvim-lsp" },
       {
         "williamboman/mason-lspconfig.nvim",
-        cmd = { "LspInstall", "LspUninstall" },
-        opts = function()
-          local cmp_nvim_lsp = require('cmp_nvim_lsp')
-
-          return {
-            handlers = {
-              function(server)
-                local capabilities = vim.lsp.protocol.make_client_capabilities()
-                capabilities.textDocument.foldingRange = {
-                  dynamicRegistration = false,
-                  lineFoldingOnly = true,
-                }
-                capabilities.workspace = {
-                  didChangeWatchedFiles = {
-                    dynamicRegistration = true,
-                  },
-                }
-
-                local default_config = {
-                  capabilities = cmp_nvim_lsp.default_capabilities(capabilities),
-                }
-
-                local ok, config = pcall(require, "lsp." .. server)
-                if ok then
-                  vim.notify("Using custom config for " .. server, vim.log.levels.INFO)
-                  config = vim.tbl_deep_extend("force", default_config, config)
-                else
-                  vim.notify("Using default config for " .. server, vim.log.levels.INFO)
-                  config = default_config
-                end
-                require("lspconfig")[server].setup(config)
-              end,
-            },
-          }
-        end,
+        dependencies = { "williamboman/mason.nvim" },
+        opts = {
+          ensure_installed = servers,
+          -- v2 は既定でインストール済みの全サーバーを有効化するので、明示したものだけにする
+          automatic_enable = servers,
+        },
       },
       { "SmiteshP/nvim-navic" },
     },
     config = function()
-      -- Manual LSP configuration for servers not available in mason
-      local cmp_nvim_lsp = require('cmp_nvim_lsp')
-      local capabilities = vim.lsp.protocol.make_client_capabilities()
-      capabilities.textDocument.foldingRange = {
-        dynamicRegistration = false,
-        lineFoldingOnly = true,
-      }
-      capabilities.workspace = {
-        didChangeWatchedFiles = {
-          dynamicRegistration = true,
-        },
-      }
-      capabilities = cmp_nvim_lsp.default_capabilities(capabilities)
+      vim.lsp.config("*", {
+        capabilities = require("lsp_capabilities")(),
+      })
 
-      -- Load likec4 LSP configuration
-      local ok, likec4_config = pcall(require, "lsp.likec4")
-      if ok then
-        local lspconfig = require("lspconfig")
-        local configs = require("lspconfig.configs")
-
-        -- Register likec4 LSP server if not already registered
-        if not configs.likec4_lsp then
-          configs.likec4_lsp = {
-            default_config = vim.tbl_deep_extend("force", { capabilities = capabilities }, likec4_config),
-          }
-        end
-
-        lspconfig.likec4_lsp.setup(vim.tbl_deep_extend("force", { capabilities = capabilities }, likec4_config))
-      end
+      vim.lsp.enable("likec4")
 
       vim.diagnostic.config({
         signs = {

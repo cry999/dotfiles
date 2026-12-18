@@ -1,0 +1,10 @@
+#!/bin/sh
+# usage: rex-which PID [--focus]
+pid=$1
+b=$(ps eww -o command= -p "$pid" | grep -o 'REX_BLOCK=block:[^ ]*' | head -1 | cut -d= -f2)
+[ -z "$b" ] && { echo "PID $pid: REX_BLOCK not found" >&2; exit 1; }
+w=$(rex block inspect "$b" --json | jq -r '.block.window_id')
+rex window ls -s "$b" --json | jq -r --arg w "$w" --arg b "$b" --arg p "$pid" \
+  '.windows | to_entries[] | select(.value.window_id==$w)
+   | "pid=\($p)  tab #\(.key+1) \"\(.value.label)\"  \($w)  \($b)"'
+if [ "$2" = "--focus" ]; then rex focus "$b"; fi

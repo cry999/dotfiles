@@ -40,4 +40,26 @@ return {
       },
     }
   end,
+
+  config = function()
+    -- `K`（:LeanHover）の float を通常の LSP hover（noice の hover ビュー）と同じ見た目にする。
+    -- lean.nvim は border 指定なしで vim.lsp.util.open_floating_preview を呼ぶため、
+    -- そのままだと枠なしで背景と区別がつかない。lean の hover（focus_id = "lean_hover"）だけに
+    -- noice の hover と同じ border / ハイライト / 最大サイズを足す
+    local open_floating_preview = vim.lsp.util.open_floating_preview
+    ---@diagnostic disable-next-line: duplicate-set-field
+    vim.lsp.util.open_floating_preview = function(contents, syntax, opts, ...)
+      if opts and opts.focus_id == "lean_hover" then
+        opts = vim.tbl_extend("keep", opts, {
+          border = "rounded",
+          max_width = 120,
+          max_height = 20,
+        })
+        local bufnr, winid = open_floating_preview(contents, syntax, opts, ...)
+        vim.wo[winid].winhighlight = "Normal:NoicePopup,FloatBorder:NoicePopupBorder"
+        return bufnr, winid
+      end
+      return open_floating_preview(contents, syntax, opts, ...)
+    end
+  end,
 }

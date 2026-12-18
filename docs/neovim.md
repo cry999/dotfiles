@@ -23,7 +23,7 @@ Neovim 0.11+ の `vim.lsp.config` / `vim.lsp.enable` 方式。
 
 - **前提**: `brew "elan-init"`（Brewfile）。`lean` / `lake` は elan のプロキシで、各プロジェクトの `lean-toolchain` に合わせてツールチェーンが自動で入る。`setup.sh` は既定ツールチェーン（`leanprover/lean4:stable`）が無ければ入れる
 - **LSP**: `leanls` の設定は lean.nvim 同梱の `lsp/leanls.lua`。プラグインが自分で `vim.lsp.enable("leanls")` するので、`servers` リストにも `lsp/` にも追加しない（nvim-lspconfig 本体には leanls は無い）。lakefile があれば `lake serve`、無ければ `lean --server` で起動する
-- **キーマップ**: `mappings = true` でバッファローカルに設定。`\i` infoview 切り替え、`\<Tab>` infoview へ移動、`\r` ファイル再起動、`\\` 記号の入力方法表示、`K` はインタラクティブ hover に上書きされる。`gd` などは共通 LSP キーマップのまま。which-key グループは `mappings/init.lua` の `FileType lean` autocmd で登録
+- **キーマップ**: `mappings = true` でバッファローカルに設定。`\i` infoview 切り替え、`\<Tab>` infoview へ移動、`\r` ファイル再起動、`\\` 記号の入力方法表示、`K` はインタラクティブ hover に上書きされる（この float は lean.nvim が border なしで開くので、`lean.lua` の config で `focus_id = "lean_hover"` の時だけ noice の hover と同じ枠・ハイライトを足している）。`gd` などは共通 LSP キーマップのまま。which-key グループは `mappings/init.lua` の `FileType lean` autocmd で登録
 - **Unicode 入力**: 挿入モードで `\to` + Space/Tab → `→`（略語は VSCode 拡張と共通）。略語入力中だけ lean.nvim が `<Tab>`/`<CR>` をバッファローカルに奪い、終わると nvim-cmp のマッピングを戻す
 - **Mathlib を使うときの注意**: プロジェクトで先に `lake exe cache get` を実行してビルド済み oleans を取得すること。しないと初回のファイルオープンで Mathlib 全体のビルドが走る。`import` を変えた後は `\r`（`:LeanRestartFile`）
 - **確認**: `:checkhealth lean`

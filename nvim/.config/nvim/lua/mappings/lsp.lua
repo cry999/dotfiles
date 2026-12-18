@@ -4,8 +4,6 @@ M.mappings = {
   n = {
     -- LSP management
     ["<leader>lm"] = { "<cmd>Mason<cr>", desc = "Open Mason" },
-    ["<leader>li"] = { "<cmd>LspInfo<cr>", desc = "Open LSP information" },
-
     -- LSP actions
     ["<leader>la"] = { function() require("actions-preview").code_actions() end, desc = "LSP code action" },
     ["<leader>lf"] = { function() vim.lsp.buf.format() end, desc = "LSP format buffer" },
@@ -18,8 +16,8 @@ M.mappings = {
     ["gy"] = { function() vim.lsp.buf.type_definition() end, desc = "Jump to type definition" },
 
     -- Diagnostics
-    ["[d"] = { function() vim.diagnostic.goto_prev() end, desc = "Previous diagnostic" },
-    ["]d"] = { function() vim.diagnostic.goto_next() end, desc = "Next diagnostic" },
+    ["[d"] = { function() vim.diagnostic.jump { count = -1, float = true } end, desc = "Previous diagnostic" },
+    ["]d"] = { function() vim.diagnostic.jump { count = 1, float = true } end, desc = "Next diagnostic" },
 
     -- Telescope LSP
     ["<leader>fli"] = { "<cmd>Telescope lsp_implementations<cr>", desc = "Find implementations" },

@@ -17,6 +17,17 @@ Neovim 0.11+ の `vim.lsp.config` / `vim.lsp.enable` 方式。
 
 **落とし穴**: mason-lspconfig v2 では `handlers` が廃止されており、書いても無視される。また `automatic_enable` の既定値は `true` で、Mason にインストール済みのサーバーを**すべて**起動してしまう。必ず明示リストを渡すこと。`lspconfig[server].setup()` / `lspconfig.configs` も旧 API なので使わない。
 
+## Lean 4 (`lua/plugins/lean.lua`)
+
+[lean.nvim](https://github.com/Julian/lean.nvim) で infoview（ゴール表示）・Unicode 入力・LSP をまとめて提供する。
+
+- **前提**: `brew "elan-init"`（Brewfile）。`lean` / `lake` は elan のプロキシで、各プロジェクトの `lean-toolchain` に合わせてツールチェーンが自動で入る。`setup.sh` は既定ツールチェーン（`leanprover/lean4:stable`）が無ければ入れる
+- **LSP**: `leanls` の設定は lean.nvim 同梱の `lsp/leanls.lua`。プラグインが自分で `vim.lsp.enable("leanls")` するので、`servers` リストにも `lsp/` にも追加しない（nvim-lspconfig 本体には leanls は無い）。lakefile があれば `lake serve`、無ければ `lean --server` で起動する
+- **キーマップ**: `mappings = true` でバッファローカルに設定。`\i` infoview 切り替え、`\<Tab>` infoview へ移動、`\r` ファイル再起動、`\\` 記号の入力方法表示、`K` はインタラクティブ hover に上書きされる。`gd` などは共通 LSP キーマップのまま。which-key グループは `mappings/init.lua` の `FileType lean` autocmd で登録
+- **Unicode 入力**: 挿入モードで `\to` + Space/Tab → `→`（略語は VSCode 拡張と共通）。略語入力中だけ lean.nvim が `<Tab>`/`<CR>` をバッファローカルに奪い、終わると nvim-cmp のマッピングを戻す
+- **Mathlib を使うときの注意**: プロジェクトで先に `lake exe cache get` を実行してビルド済み oleans を取得すること。しないと初回のファイルオープンで Mathlib 全体のビルドが走る。`import` を変えた後は `\r`（`:LeanRestartFile`）
+- **確認**: `:checkhealth lean`
+
 ## Plugin Structure
 
 Each file in `lua/plugins/` is auto-detected by Lazy.nvim. Create a new file to add a plugin.

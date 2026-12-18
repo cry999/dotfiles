@@ -14,7 +14,7 @@ macOS dotfiles repository. GNU Stow manages symlinks from each top-level package
 ## Coding Conventions
 
 - **Stow パッケージ追加時**: `setup.sh` の `stow` コマンドにも追加すること
-- **LSP 設定**: サーバー設定は `nvim/.config/nvim/lsp/<server>.lua`、起動対象は `lua/plugins/nvim-lspconfig.lua` の `servers` リストに追加する（`vim.lsp.config`/`vim.lsp.enable` 方式）。`lspconfig[server].setup()` や mason-lspconfig の `handlers` は使わない（詳細は `docs/neovim.md`）
+- **LSP 設定**: サーバー設定は `nvim/.config/nvim/lsp/<server>.lua`、起動対象は `lua/plugins/nvim-lspconfig.lua` の `servers` リストに追加する（`vim.lsp.config`/`vim.lsp.enable` 方式）。`lspconfig[server].setup()` や mason-lspconfig の `handlers` は使わない。例外: `leanls` は lean.nvim が自分で有効化する（詳細は `docs/neovim.md`）
 - **XDG Base Directory**: すべての設定は stow パッケージ内の `.config/` 構造を使用
 - **Neovim キーマッピング**: `lua/mappings/` の適切なカテゴリファイルに追加し、`mappings/init.lua` で which-key グループを登録
 - **Neovim プラグイン**: `lua/plugins/` に1ファイル1プラグイン。Lazy.nvim が自動検出

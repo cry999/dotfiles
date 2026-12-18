@@ -23,14 +23,11 @@ stow -R -v -d ${HERE} -t $HOME \
   bat        \
   borders    \
   git        \
-  ghostty    \
   nvim       \
   rex        \
   sketchybar \
   snippets   \
   starship   \
-  tmux       \
-  yazi       \
   zsh
 
 function is_gitconfig_included() {

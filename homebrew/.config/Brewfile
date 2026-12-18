@@ -25,6 +25,9 @@ brew "luajit"
 # rust
 brew "rustup-init"
 
+# lean (elan が lean / lake のツールチェーンを管理する)
+brew "elan-init"
+
 # terraform
 brew "terraform"
 

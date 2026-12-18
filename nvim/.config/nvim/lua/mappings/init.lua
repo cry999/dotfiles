@@ -57,6 +57,18 @@ if ok then
     { "<leader>t", group = "Terminal" },
     { "<leader>w", group = "Window" },
   })
+
+  -- Lean: lean.nvim がバッファローカルに張る <LocalLeader> キーマップのグループ
+  vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("WhichKeyLean", { clear = true }),
+    pattern = "lean",
+    callback = function(args)
+      wk.add({
+        { "<localleader>", group = "Lean", buffer = args.buf },
+        { "<localleader>d", group = "Lean diff pin", buffer = args.buf },
+      })
+    end,
+  })
 end
 
 return M

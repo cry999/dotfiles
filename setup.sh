@@ -55,5 +55,15 @@ else
   popd
 fi
 
+# Lean 4: elan (brew "elan-init") があれば、既定ツールチェーンを用意する
+# プロジェクトごとのバージョンは各リポジトリの lean-toolchain で elan が自動解決する
+if command -v elan &> /dev/null; then
+  if ! elan toolchain list | grep -q 'leanprover/lean4'; then
+    elan default leanprover/lean4:stable
+  fi
+else
+  echo "elan is not installed. Run 'brew install elan-init' to use Lean 4."
+fi
+
 # NOTE: lua 5.5 が必要
 (git clone https://github.com/FelixKratz/SbarLua.git /tmp/SbarLua && cd /tmp/SbarLua/ && make install && rm -rf /tmp/SbarLua/)

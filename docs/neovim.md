@@ -32,6 +32,16 @@ Neovim 0.11+ の `vim.lsp.config` / `vim.lsp.enable` 方式。
 
 Each file in `lua/plugins/` is auto-detected by Lazy.nvim. Create a new file to add a plugin.
 
+`lua/plugins/` に置くファイルはすべて Lazy のスペックとして読まれるので、プラグイン設定から使う補助モジュールは `lua/utils/` に置く。
+
+## Telescope プレビューの差し替え
+
+`grep_previewer` / `qflist_previewer` を `lua/utils/telescope_previewer.lua` の実装に差し替えている（対象は live_grep、grep_string、LSP の参照一覧など）。
+
+- **理由**: 本家の vimgrep プレビューは、該当行を中央に寄せるために `vim.cmd "norm! zz"` を実行する。プロンプトが挿入モードのまま `:normal!` が走ると一度ノーマルモードに落ち、カーソルが 1 文字左へ戻る。その結果、1 文字目を打った直後にカーソルがその文字の前へ移動し、`ab` が `ba` になる（Neovim 0.13-dev で確認）
+- **差し替えの中身**: `:normal` は使わず、`nvim_win_call` と `winrestview({ topline = ... })` で表示位置だけを合わせる。それ以外は本家の `previewers.vimgrep` と同じ
+- **外してよい条件**: telescope 本体が `norm! zz` をやめたら、この差し替えは削除してよい
+
 ## Key Mappings
 
 Organized by category in `lua/mappings/` (`window`, `lsp`, `telescope`, `git`, `copilot`, `editor`, `plugins`). Uses a unified `apply_mappings` helper with which-key integration.

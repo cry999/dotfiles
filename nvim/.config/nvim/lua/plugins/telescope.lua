@@ -15,6 +15,10 @@ return {
           multi_icon = "❯ ",
           layout_strategy = "vertical",
           sorting_strategy = "ascending",
+          -- 本家の vimgrep プレビューは挿入モード中に `norm! zz` を実行し、
+          -- プロンプトのカーソルを 1 文字戻してしまうため差し替える（utils/telescope_previewer.lua）
+          grep_previewer = function(...) return require("utils.telescope_previewer").vimgrep(...) end,
+          qflist_previewer = function(...) return require("utils.telescope_previewer").vimgrep(...) end,
           layout_config = {
             horizontal = {
               prompt_position = "top",

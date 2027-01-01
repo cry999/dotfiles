@@ -81,8 +81,8 @@ brew "tmux"
 
 # application
 cask "alfred" # alfred
-cask "amethyst" # window manager
 cask "docker" # docker desktop
+cask "omniwm" # window manager, bar, borders
 
 # font
 cask "font-hack-nerd-font"

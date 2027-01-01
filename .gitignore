@@ -6,3 +6,8 @@ archive
 lazy-lock.json
 /wezterm/.config/wezterm/wallpapers/
 .claude/
+
+# OmniWM が生成するファイル
+/omniwm/.config/omniwm/.backups/
+/omniwm/.config/omniwm/.install-*
+/omniwm/.config/omniwm/omniwm-config.d.luau

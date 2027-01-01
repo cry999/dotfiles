@@ -18,14 +18,15 @@ for theme in "latte" "frappe" "macchiato" "mocha"; do
   cat ./starship/.config/starship/starship.toml >>./starship/.config/starship/starship.$theme.toml
 done
 
+# OmniWM は ~/.config/omniwm に実行時ファイルも書くので、フォルダーごとリンクされないよう先に作る
+mkdir -p ~/.config/omniwm
+
 stow -R -v -d ${HERE} -t $HOME \
-  aerospace  \
   bat        \
-  borders    \
   git        \
   nvim       \
+  omniwm     \
   rex        \
-  sketchybar \
   snippets   \
   starship   \
   zsh
@@ -61,6 +62,3 @@ if command -v elan &> /dev/null; then
 else
   echo "elan is not installed. Run 'brew install elan-init' to use Lean 4."
 fi
-
-# NOTE: lua 5.5 が必要
-(git clone https://github.com/FelixKratz/SbarLua.git /tmp/SbarLua && cd /tmp/SbarLua/ && make install && rm -rf /tmp/SbarLua/)

@@ -1,8 +1,32 @@
 local icons = require("icons")
 
+-- noice が文章部分のハイライトに使う markdown_inline のクエリから、括弧を消す conceal を外す。
+-- noice だけが持つキャッシュを差し替えるので、通常の markdown バッファには影響しない。
+-- - `\[`: noice は #offset! を無視するため、`\` だけでなく `[` まで隠れる（`Group\[G]` → `GroupG]`）。
+--   `\` は noice の conceal_escape_characters が別に隠すので、ここでは不要
+-- - `[G]`: リンク先の無い参照リンクとみなされ、括弧が隠れる（`arr[i]` → `arri`）
+local function keep_brackets_in_docs()
+  local files = vim.treesitter.query.get_files("markdown_inline", "highlights")
+  local source = {}
+  for _, file in ipairs(files) do
+    table.insert(source, table.concat(vim.fn.readfile(file), "\n"))
+  end
+  local text = table.concat(source, "\n")
+      :gsub('%(%(backslash_escape%) @conceal.-%(#set! conceal ""%)%)', "")
+      :gsub('%(shortcut_link%s+%[.-%] @markup%.link%s+%(#set! conceal ""%)%)', "")
+  local ok, query = pcall(vim.treesitter.query.parse, "markdown_inline", text)
+  if ok then
+    require("noice.text.treesitter").queries.markdown_inline = query
+  end
+end
+
 return {
   "folke/noice.nvim",
   event = "VeryLazy",
+  config = function(_, opts)
+    require("noice").setup(opts)
+    keep_brackets_in_docs()
+  end,
   opts = {
     cmdline = {
       enabled = true,         -- enables the Noice cmdline UI
@@ -146,7 +170,11 @@ return {
       documentation = {
         view = "hover",
         opts = {
-          lang = "markdown",
+          -- バッファ全体を markdown として解析させない（デフォルトは "markdown"）。
+          -- noice は ``` の行を取り除いてコードを表示するので、解析させるとコードまで
+          -- markdown 扱いになり、`Group[G]` の [] や `*T` の * が conceal で消える。
+          -- コードと文章のハイライトは、これが無くても noice がブロックごとに付ける
+          lang = false,
           replace = true,
           render = "plain",
           format = { "{message}" },
@@ -166,6 +194,9 @@ return {
         ["^%s*(Return:)"] = "@text.title",
         ["^%s*(See also:)"] = "@text.title",
         ["{%S-}"] = "@parameter",
+        -- 見出しとリスト記号は、上の `lang = false` で付かなくなる分をここで補う
+        ["^#+ .*"] = "@markup.heading.markdown",
+        ["^%s*[-*+] "] = "@markup.list.markdown",
       },
     },
     health = {

@@ -34,6 +34,14 @@ Each file in `lua/plugins/` is auto-detected by Lazy.nvim. Create a new file to 
 
 `lua/plugins/` に置くファイルはすべて Lazy のスペックとして読まれるので、プラグイン設定から使う補助モジュールは `lua/utils/` に置く。
 
+## noice の hover / signature help
+
+`K` や signature help の float は noice.nvim が描画する。`lua/plugins/noice.lua` では、`Group[G]` の括弧などが conceal で消えないように 2 つ調整している。
+
+- **`lsp.documentation.opts.lang = false`**: noice はコードブロックの ``` を取り除いて表示するので、デフォルトの `lang = "markdown"` だとコードまで markdown として解析され、`[G]` の括弧や `*T` の `*` が消える。コードと文章は noice がブロックごとにハイライトする。見出しとリスト記号の色だけは `markdown.highlights` で補っている
+- **`keep_brackets_in_docs()`**: noice 専用の markdown_inline クエリから、`\[` と `[G]`（リンク先の無い参照リンク）の括弧を隠す conceal を外す。通常の markdown バッファには影響しない
+- **外してよい条件**: noice 本体がコードブロックを markdown として解析しなくなり、`#offset!` を考慮するようになったら見直す（noice 7bfd942 で確認）
+
 ## Telescope プレビューの差し替え
 
 `grep_previewer` / `qflist_previewer` を `lua/utils/telescope_previewer.lua` の実装に差し替えている（対象は live_grep、grep_string、LSP の参照一覧など）。
